@@ -1,6 +1,14 @@
-# LiveKit + Sarvam AI Examples
+# Voice AI Examples (LiveKit + Vapi + Bolna)
 
-LiveKit + Sarvam AI standalone examples (FastAPI). Each example is a self-contained Python file showing one capability of the LiveKit Agents 1.5 stack with Sarvam STT/TTS/LLM.
+Standalone Python examples showing the same set of voice-AI capabilities across **three platforms**:
+
+- `examples/` — **LiveKit Agents 1.5 + Sarvam AI** (the canonical set; 13 numbered examples).
+- `vapi/` — same set rewritten on top of **Vapi (vapi.ai)**, end-to-end voice agent platform.
+- `bolna/` — same set rewritten on top of **Bolna AI (bolna.ai)**, Indic-first voice agent platform.
+
+Each example is a single self-contained Python file. Where a platform doesn't natively expose a feature (e.g. Vapi has no standalone TTS endpoint; Bolna has no native WhatsApp connector), the file is documented with a short NOTE in its docstring and substitutes the closest equivalent. See `vapi/README.md` and `bolna/README.md` for per-platform gap notes.
+
+This README documents the LiveKit+Sarvam set below.
 
 ## Setup
 
