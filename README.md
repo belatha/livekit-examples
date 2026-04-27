@@ -1,0 +1,84 @@
+# LiveKit + Sarvam AI Examples
+
+LiveKit + Sarvam AI standalone examples (FastAPI). Each example is a self-contained Python file showing one capability of the LiveKit Agents 1.5 stack with Sarvam STT/TTS/LLM.
+
+## Setup
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Fill in your keys in `.env` (see the env vars list at the bottom).
+
+## Run the FastAPI server
+
+```bash
+uvicorn server:app --reload
+```
+
+Endpoints:
+
+- `GET /health` — liveness probe.
+- `POST /token` — body `{"room": "...", "identity": "..."}`, returns a LiveKit JWT and URL.
+- `POST /call` — body `{"phone": "+14155551234", "room": "..."}`, dials a SIP participant into the room.
+
+## Examples
+
+| File | Description |
+| --- | --- |
+| `examples/01_tts.py` | One-shot Sarvam TTS: text -> WAV file. |
+| `examples/02_stt.py` | One-shot Sarvam STT: audio file -> transcript + detected language. |
+| `examples/03_voice_agent.py` | Minimal LiveKit voice agent (Sarvam STT + LLM + TTS + Silero VAD). |
+| `examples/04_vad_interruption.py` | Voice agent with barge-in / mid-utterance interruption via Silero + multilingual turn detector. |
+| `examples/05_language_switch.py` | Voice agent that switches STT/TTS language mid-call via a `switch_language` tool. |
+| `examples/06_rag_agent.py` | Tiny in-memory RAG voice agent over a hard-coded LiveKit knowledge base. |
+| `examples/07_memory_agent.py` | Voice agent with persistent per-room JSON memory (`remember`/`recall` tools). |
+| `examples/08_outbound_call.py` | Standalone dialer that places an outbound SIP call into a LiveKit room. |
+| `examples/09_call_with_task.py` | Worker that joins outbound calls and runs a goal-oriented appointment-confirmation dialog. |
+| `examples/10_tool_call_agent.py` | Voice agent with `get_time` / `get_weather` / `calculator` function tools. |
+| `examples/11_whatsapp_agent.py` | WhatsApp <-> Sarvam bridge (Twilio webhook): handles text + voice notes, replies via Sarvam chat + TwiML. |
+
+## Run an agent example
+
+```bash
+python examples/03_voice_agent.py dev
+```
+
+Then connect via the LiveKit Playground at https://agents-playground.livekit.io/ using a `room` + `token` from `POST /token`.
+
+## Run the dialer
+
+In one terminal, run the worker that will join calls:
+
+```bash
+python examples/09_call_with_task.py dev
+```
+
+In another terminal, place the outbound call:
+
+```bash
+python examples/08_outbound_call.py +14155551234
+```
+
+## Run WhatsApp
+
+```bash
+python examples/11_whatsapp_agent.py
+```
+
+Expose locally with `ngrok http 8001` and set the Twilio WhatsApp sandbox "When a message comes in" webhook to `https://<ngrok>/whatsapp` (HTTP POST).
+
+## Env vars
+
+Set these in `.env`:
+
+- `SARVAM_API_KEY`
+- `LIVEKIT_URL`
+- `LIVEKIT_API_KEY`
+- `LIVEKIT_API_SECRET`
+- `TWILIO_ACCOUNT_SID`
+- `TWILIO_AUTH_TOKEN`
+- `TWILIO_WHATSAPP_FROM`
+- `SIP_OUTBOUND_TRUNK_ID`
