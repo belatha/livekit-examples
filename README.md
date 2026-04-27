@@ -39,6 +39,8 @@ Endpoints:
 | `examples/09_call_with_task.py` | Worker that joins outbound calls and runs a goal-oriented appointment-confirmation dialog. |
 | `examples/10_tool_call_agent.py` | Voice agent with `get_time` / `get_weather` / `calculator` function tools. |
 | `examples/11_whatsapp_agent.py` | WhatsApp <-> Sarvam bridge (Twilio webhook): handles text + voice notes, replies via Sarvam chat + TwiML. |
+| `examples/12_inbound_call.py` | Inbound SIP receptionist worker: reads caller number/name, books appointments, transfers to a nurse. |
+| `examples/13_outbound_survey.py` | Alternate outbound worker: runs a 3-question CSAT survey and writes results to `surveys.json`. |
 
 ## Run an agent example
 
@@ -61,6 +63,25 @@ In another terminal, place the outbound call:
 ```bash
 python examples/08_outbound_call.py +14155551234
 ```
+
+## Run inbound calls
+
+Register the receptionist worker:
+
+```bash
+python examples/12_inbound_call.py dev
+```
+
+One-time setup (in the LiveKit dashboard or via the `lk` CLI): create an inbound SIP trunk for your provider's numbers, then a dispatch rule pointing at `agent_name: inbound-receptionist`. Calls into that number then auto-spawn the worker into a fresh room.
+
+## Run an outbound survey
+
+```bash
+python examples/13_outbound_survey.py dev          # worker
+python examples/08_outbound_call.py +14155551234   # dial
+```
+
+Results append to `surveys.json` in the cwd.
 
 ## Run WhatsApp
 
